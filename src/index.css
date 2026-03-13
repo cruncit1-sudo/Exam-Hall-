@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96.9%;
+    --foreground: 0 0% 11.4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11.4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11.4%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 11.4%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 52.5%;
+
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 11.4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 0%;
+
+    --radius: 18px;
+
+    /* Apple system colors for group badges */
+    --group-red: 4 100% 59%;
+    --group-green: 142 69% 50%;
+    --group-blue: 211 100% 50%;
+    --group-orange: 33 100% 50%;
+    --group-purple: 280 58% 60%;
+    --group-teal: 199 92% 65%;
+    --group-pink: 349 100% 59%;
+    --group-yellow: 48 100% 50%;
+
+    /* Glass morphism tokens */
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --glass-blur: blur(20px) saturate(180%);
+
+    --dark-glass-bg: rgba(0, 0, 0, 0.75);
+    --dark-glass-border: rgba(255, 255, 255, 0.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .roll-number {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    cursor: text;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .dark-glass {
+    background: var(--dark-glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--dark-glass-border);
+    border-radius: 18px;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center font-medium transition-all duration-200;
+    border-radius: 980px;
+    padding: 12px 28px;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-pill:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    @apply btn-pill bg-primary text-primary-foreground;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.85;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    @apply btn-pill bg-card text-foreground border border-border;
+  }
+
+  .btn-secondary:hover {
+    background: hsl(var(--muted));
+  }
+
+  .input-apple {
+    @apply w-full rounded-xl border border-border bg-card px-4 py-3 text-foreground outline-none transition-all duration-200;
+    font-size: 15px;
+  }
+
+  .input-apple:focus {
+    border-color: hsl(var(--foreground));
+    box-shadow: 0 0 0 3px hsl(var(--foreground) / 0.08);
+  }
+
+  .input-apple::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Seat card styles */
+  .seat-card {
+    @apply flex items-center justify-center font-semibold text-[10px] transition-all duration-200;
+    width: 72px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
+  .seat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .seat-empty {
+    @apply flex items-center justify-center text-muted-foreground;
+    width: 72px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1.5px dashed hsl(var(--border));
+    font-size: 10px;
+  }
+
+  /* Conflict pulse */
+  @keyframes conflict-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
+  }
+
+  .seat-conflict {
+    animation: conflict-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Stagger animation */
+  @keyframes seat-pop-in {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .seat-animate {
+    animation: seat-pop-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+  }
+
+  /* Chip pop in */
+  @keyframes chip-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .chip-animate {
+    animation: chip-pop 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Step transitions */
+  @keyframes slide-in-right {
+    0% { transform: translateX(40px); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+
+  @keyframes slide-out-left {
+    0% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(-40px); opacity: 0; }
+  }
+
+  .step-enter {
+    animation: slide-in-right 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Float animation for empty states */
+  @keyframes gentle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .float-animation {
+    animation: gentle-float 3s ease-in-out infinite;
+  }
+
+  /* Swap flash animation */
+  @keyframes swap-flash {
+    0% { background-color: rgba(255, 204, 0, 0.4); }
+    100% { background-color: transparent; }
+  }
+}
